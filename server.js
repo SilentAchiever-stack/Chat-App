@@ -1,10 +1,8 @@
-
-require('dotenv').config(); // MUST BE LINE 1 BEFORE ANY OTHER REQUIRES
-
+require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
-const path = require('path');
+const cors = require('cors'); // add this
 
 const ChatMW = require('./MiddleWare.js/ChatMW.js');
 const ChatApp = require('./Controller.js/ChatApp.js');
@@ -14,14 +12,25 @@ const ConnectDB = require('./Database/database');
 
 const app = express();
 
-// Connect to Database AFTER dotenv is configured
 ConnectDB();
+
 const cookieParser = require('cookie-parser');
 app.use(cookieParser());
-app.use(express.json());
-const server = http.createServer(app);
-const io = new Server(server);
 
+app.use(cors({
+    origin: true, 
+    credentials: true 
+}));
+
+app.use(express.json());
+
+const server = http.createServer(app);
+const io = new Server(server, {
+    cors: {
+        origin: true,
+        credentials: true
+    }
+});
 
 app.use('/api', Router);
 app.use('/api', ImageRouter);
@@ -32,5 +41,3 @@ const port = process.env.PORT || 3000;
 server.listen(port, () => {
     console.log(`Server is now running on http://localhost:${port}`);
 });
-
-
