@@ -1,6 +1,6 @@
 const Message = require('../Model.js/Message.js');
 const User = require('../Model.js/User.js'); 
-const getAIResponse = require('../AiService/aiService.js');
+//const getAIResponse = require('../AiService/aiService.js');
 
 module.exports = (io) => {
   io.on('connection', (socket) => {
@@ -133,7 +133,7 @@ socket.on('openAichat',async (data)=>{
 
 })
 
-//user chatting with Ai
+/* //user chatting with Ai
 socket.on('sendMessageToAI', async (data) => {
     const aiResponse = await getAIResponse(data.message);
 
@@ -151,6 +151,6 @@ socket.on('sendMessageToAI', async (data) => {
 });
 
   })
-}
+} */
 /* If the person is just sending plain text, no file attached → data.fileUrl was never included in what the client sent → it doesn't exist → falls back to null
 If the person is sending an image/video/document with no caption text → data.fileUrl does exist (the file's real address) → it gets saved as-is, the real URL, not null */
