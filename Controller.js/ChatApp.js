@@ -108,49 +108,5 @@ socket.to(roomId).emit('senddirectMessage', {
  });
 });
 
-//user openin Ai chat 
-socket.on('openAichat',async (data)=>{
-    const user = await User.findById(socket.userId); 
-
-    if (!user) {
-        return socket.emit('errorMessage', { message: 'User not found' });
-    }
-
-    const hours = new Date().getHours();
-
-    let greeting;
-    if (hours < 12) {
-        greeting = `Good morning, ${user.username}! How can I assist you today?`;
-    } else if (hours < 16) {
-        greeting = `Good afternoon, ${user.username}! How can I assist you today?`;
-    } else {
-        greeting = `Good evening, ${user.username}! How can I assist you today?`;
-    };
-
-    io.to(data.room).emit('receiveGreetingFromAI', {
-        message: greeting
-    });
-
-})
-
-/* //user chatting with Ai
-socket.on('sendMessageToAI', async (data) => {
-    const aiResponse = await getAIResponse(data.message);
-
-    const newMessage = await Message.create({
-        userId: socket.userId,
-        username: 'AI',
-        message: aiResponse,
-        fileUrl: data.fileUrl || null,
-        fileType: data.fileType || null,
-        room: data.room
-    });
-    io.to(data.room).emit('receiveMessageFromAI', {
-        message:newMessage,
-    });
-});
-
   })
-} */
-/* If the person is just sending plain text, no file attached → data.fileUrl was never included in what the client sent → it doesn't exist → falls back to null
-If the person is sending an image/video/document with no caption text → data.fileUrl does exist (the file's real address) → it gets saved as-is, the real URL, not null */
+}
