@@ -149,15 +149,15 @@ const socket = io("https://chat-app-zjqi.onrender.com", {
 The following variables must be set (in a local .env file for development, or in your
 hosting provider's environment settings for production):
 
-MONGODB_URI=
-JWT_SECRET_KEY=
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-EMAIL_SENDER=
-EMAIL_PASSWORD=
-NODE_ENV=
-PORT=
+MONGODB_URI=          # your MongoDB Atlas connection string
+JWT_SECRET_KEY=        # any long random string, used to sign auth tokens
+CLOUDINARY_CLOUD_NAME= # from your Cloudinary dashboard
+CLOUDINARY_API_KEY=    # from your Cloudinary dashboard
+CLOUDINARY_API_SECRET= # from your Cloudinary dashboard
+EMAIL_SENDER=          # the email address used to send OTP/reset emails
+EMAIL_PASSWORD=        # an app-specific password for that email account
+NODE_ENV=               # "development" or "production"
+PORT=                   # defaults to 3000 if not set
 
 None of these values should ever be committed to version control. The .env file is
 excluded via .gitignore.
