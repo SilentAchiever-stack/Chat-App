@@ -8,6 +8,7 @@ const ChatMW = require('./MiddleWare.js/ChatMW.js');
 const ChatApp = require('./Controller.js/ChatApp.js');
 const ImageRouter = require('./Router/imageRouter.js');
 const Router = require('./Router/userRoute');
+const landingPage = require('./landingpage')
 const ConnectDB = require('./Database/database');
 
 const app = express();
@@ -31,7 +32,9 @@ const io = new Server(server, {
         credentials: true
     }
 });
-
+app.get('/', (req, res) => {
+  res.send(landingPage);
+});
 app.use('/api', Router);
 app.use('/api', ImageRouter);
 io.use(ChatMW);
