@@ -230,3 +230,5 @@ development across different machines and for reliable, repeatable deployment.
 - Build a proper frontend client to replace the developer testing page
 - Lock down CORS to a specific known frontend origin instead of reflecting any origin,
   once a real frontend exists
+- Move file uploads fully to memory storage instead of writing to disk before
+  forwarding to Cloudinary, to simplify deployment on read-only filesystems
